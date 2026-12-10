@@ -52,134 +52,76 @@ body {
 }
 
 /*
-    AURORA BACKGROUND
+    STARFIELD BACKGROUND
+    Deep indigo nebula gradients with a canvas star layer on top.
 */
 
-.aurora {
+.starfield {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
+    background-color: #0b0d24;
+    background-image:
+        radial-gradient(ellipse 75% 65% at 8% -10%, rgba(88, 101, 242, 0.62) 0%, rgba(88, 101, 242, 0) 100%),
+        radial-gradient(ellipse 85% 75% at 96% 108%, rgba(71, 82, 196, 0.7) 0%, rgba(71, 82, 196, 0) 100%),
+        radial-gradient(ellipse 60% 50% at 74% 2%, rgba(138, 148, 247, 0.22) 0%, rgba(138, 148, 247, 0) 100%),
+        radial-gradient(ellipse 65% 55% at 24% 92%, rgba(71, 82, 196, 0.48) 0%, rgba(71, 82, 196, 0) 100%),
+        linear-gradient(160deg, #0b0d24 0%, #0c0e2b 45%, #141a44 100%);
 }
 
-.aurora::after {
+.starfield::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(8, 9, 12, 0.7) 100%);
+    pointer-events: none;
+    background: radial-gradient(ellipse 95% 95% at 50% 45%, transparent 50%, rgba(4, 3, 12, 0.45) 100%);
 }
 
-.auroraCurtain {
+.nebulaCanvas {
     position: absolute;
-    inset: -25% -15% 5% -15%;
-    background: repeating-linear-gradient(
-        108deg,
-        transparent 0%,
-        rgba(88, 101, 242, 0.45) 6%,
-        rgba(138, 148, 247, 0.3) 10%,
-        transparent 16%,
-        transparent 26%
-    );
-    filter: blur(55px);
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
     mix-blend-mode: screen;
-    opacity: 0.65;
+    opacity: 0.85;
+    filter: blur(22px);
+    transform-origin: 50% 50%;
     will-change: transform;
-    animation: auroraCurtainDrift 38s ease-in-out infinite alternate;
+    animation: nebulaBreathe 52s ease-in-out infinite alternate;
 }
 
-.auroraBlob {
+@keyframes nebulaBreathe {
+    from {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    to {
+        transform: scale(1.035) translate3d(-0.6%, 0.4%, 0);
+    }
+}
+
+.starfield::before {
+    content: "";
     position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    mix-blend-mode: screen;
-    opacity: 0.7;
-    will-change: transform;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
 }
 
-.auroraBlob1 {
-    width: 70vmax;
-    height: 45vmax;
-    top: -20%;
-    left: -15%;
-    background: radial-gradient(circle at 50% 50%, var(--blurple) 0%, transparent 65%);
-    animation: auroraDrift1 26s ease-in-out infinite alternate;
-}
-
-.auroraBlob2 {
-    width: 60vmax;
-    height: 40vmax;
-    top: 5%;
-    right: -20%;
-    transform: rotate(-15deg);
-    background: radial-gradient(circle at 50% 50%, var(--blurple-light) 0%, transparent 65%);
-    animation: auroraDrift2 34s ease-in-out infinite alternate;
-    animation-delay: -8s;
-}
-
-.auroraBlob3 {
-    width: 55vmax;
-    height: 55vmax;
-    bottom: -30%;
-    left: 10%;
-    background: radial-gradient(circle at 50% 50%, var(--blurple-dark) 0%, transparent 65%);
-    animation: auroraDrift3 22s ease-in-out infinite alternate;
-    animation-delay: -4s;
-}
-
-.auroraBlob4 {
-    width: 45vmax;
-    height: 30vmax;
-    top: 25%;
-    left: 30%;
-    background: radial-gradient(circle at 50% 50%, var(--blurple-soft) 0%, transparent 65%);
-    animation: auroraDrift4 30s ease-in-out infinite alternate;
-    animation-delay: -15s;
-}
-
-@keyframes auroraDrift1 {
-    from {
-        transform: translate3d(-12%, -10%, 0) scale(1) rotate(0deg);
-    }
-    to {
-        transform: translate3d(20%, 15%, 0) scale(1.25) rotate(18deg);
-    }
-}
-
-@keyframes auroraDrift2 {
-    from {
-        transform: translate3d(15%, -12%, 0) scale(1.15) rotate(-15deg);
-    }
-    to {
-        transform: translate3d(-18%, 18%, 0) scale(0.95) rotate(5deg);
-    }
-}
-
-@keyframes auroraDrift3 {
-    from {
-        transform: translate3d(-15%, 20%, 0) scale(0.9) rotate(0deg);
-    }
-    to {
-        transform: translate3d(18%, -15%, 0) scale(1.2) rotate(-12deg);
-    }
-}
-
-@keyframes auroraDrift4 {
-    from {
-        transform: translate3d(5%, 15%, 0) scale(1) rotate(10deg);
-    }
-    to {
-        transform: translate3d(-20%, -10%, 0) scale(1.3) rotate(-8deg);
-    }
-}
-
-@keyframes auroraCurtainDrift {
-    from {
-        transform: translate3d(-8%, -4%, 0) rotate(2deg) scale(1.05);
-    }
-    to {
-        transform: translate3d(8%, 4%, 0) rotate(-2deg) scale(1.2);
-    }
+.starfieldCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 /*
@@ -356,10 +298,6 @@ body {
         width: 88px;
         height: 88px;
     }
-
-    .auroraBlob {
-        filter: blur(60px);
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -367,8 +305,7 @@ body {
         animation: none;
     }
 
-    .auroraBlob,
-    .auroraCurtain {
+    .nebulaCanvas {
         animation: none;
     }
 }

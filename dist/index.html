@@ -115,23 +115,20 @@
         </script>
     </head>
     <body>
-        <div class="aurora" aria-hidden="true">
-            <div class="auroraCurtain"></div>
-            <div class="auroraBlob auroraBlob1"></div>
-            <div class="auroraBlob auroraBlob2"></div>
-            <div class="auroraBlob auroraBlob3"></div>
-            <div class="auroraBlob auroraBlob4"></div>
+        <div class="starfield" aria-hidden="true">
+            <canvas class="nebulaCanvas"></canvas>
+            <canvas class="starfieldCanvas"></canvas>
         </div>
         <main class="landingCard">
             <div class="landingCardLogo">
                 <img src="./assets/images/icon_no_bg.png" alt="Wumpus Central Logo">
             </div>
             <h1 class="landingCardTitle">A new site is coming soon</h1>
-            <p class="landingCardText">This one is a dead end. Wumpus Central will be rebuilt from scratch at wumpus.tools.</p>
+            <p class="landingCardText">Previous website is down. Wumpus Central will build new website from scratch here in future!</p>
             <div class="landingCardDivider"></div>
             <div class="landingCardActions">
                 <a class="landingButton landingButtonPrimary" href="https://discord.wumpus.tools/">Join our Discord</a>
-                <a class="landingButton landingButtonSecondary" href="https://wumpus.tools/">wumpus.tools</a>
+                <a class="landingButton landingButtonSecondary" href="https://rollouts.wumpus.tools/">Check Discord rollouts!</a>
             </div>
             <div class="landingCardSocials">
                 <a class="landingSocialLink" href="https://x.com/WumpusCentral" title="X (Twitter)">
@@ -144,5 +141,7 @@
                 </a>
             </div>
         </main>
+        <script src="./assets/nebula.js" defer></script>
+        <script src="./assets/starfield.js" defer></script>
     </body>
 </html>

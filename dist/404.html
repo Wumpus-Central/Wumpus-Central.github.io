@@ -14,12 +14,9 @@
         <link href="/assets/styles.css" rel="stylesheet">
     </head>
     <body>
-        <div class="aurora" aria-hidden="true">
-            <div class="auroraCurtain"></div>
-            <div class="auroraBlob auroraBlob1"></div>
-            <div class="auroraBlob auroraBlob2"></div>
-            <div class="auroraBlob auroraBlob3"></div>
-            <div class="auroraBlob auroraBlob4"></div>
+        <div class="starfield" aria-hidden="true">
+            <canvas class="nebulaCanvas"></canvas>
+            <canvas class="starfieldCanvas"></canvas>
         </div>
         <main class="landingCard">
             <div class="landingCardLogo">
@@ -33,5 +30,7 @@
                 <a class="landingButton landingButtonSecondary" href="/">Back to home</a>
             </div>
         </main>
+        <script src="/assets/nebula.js" defer></script>
+        <script src="/assets/starfield.js" defer></script>
     </body>
 </html>
