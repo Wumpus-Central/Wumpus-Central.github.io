@@ -39,11 +39,6 @@
     let resizeId = 0;
     let lastFrame = 0;
     let elapsed = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let parallax = 1;
     let meteorTimer = random(4, 9);
 
     function gaussian() {
@@ -233,11 +228,6 @@
         ctx.clearRect(0, 0, width, height);
         ctx.globalCompositeOperation = "lighter";
 
-        if (animate) {
-            pointerX += (targetX - pointerX) * 0.05;
-            pointerY += (targetY - pointerY) * 0.05;
-        }
-
         for (const star of stars) {
             const sway = animate
                 ? Math.sin(elapsed * star.swaySpeed + star.phase) * star.swayAmplitude
@@ -255,8 +245,8 @@
             ctx.globalAlpha = clamp(star.alpha * (twinkle + star.flare * 0.85), 0, 1);
             ctx.drawImage(
                 sprites[star.sprite],
-                star.x + pointerX * parallax * star.depth + sway - size / 2,
-                star.y + pointerY * parallax * star.depth + bob - size / 2,
+                star.x + sway - size / 2,
+                star.y + bob - size / 2,
                 size,
                 size
             );
@@ -276,8 +266,8 @@
                 continue;
             }
 
-            const x = sparkle.x + pointerX * parallax * sparkle.depth;
-            const y = sparkle.y + pointerY * parallax * sparkle.depth;
+            const x = sparkle.x;
+            const y = sparkle.y;
 
             ctx.globalAlpha = alpha;
             ctx.beginPath();
@@ -364,24 +354,6 @@
         },
         { passive: true }
     );
-
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        window.addEventListener(
-            "pointermove",
-            (event) => {
-                targetX = (event.clientX / window.innerWidth - 0.5) * 22;
-                targetY = (event.clientY / window.innerHeight - 0.5) * 22;
-            },
-            { passive: true }
-        );
-
-        document.addEventListener("pointerleave", () => {
-            targetX = 0;
-            targetY = 0;
-        });
-    } else {
-        parallax = 0;
-    }
 
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
