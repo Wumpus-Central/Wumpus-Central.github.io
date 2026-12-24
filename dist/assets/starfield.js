@@ -27,7 +27,9 @@
         "226, 232, 255",
         "192, 204, 255",
         "212, 196, 255",
+        "255, 232, 198",
     ];
+    const WARM_INDEX = COLORS.length - 1;
 
     const random = (min, max) => min + Math.random() * (max - min);
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -164,7 +166,9 @@
                 phase: Math.random() * Math.PI * 2,
                 twinkleSpeed: random(0.45, 1.8),
                 driftSpeed: random(0.18, 0.75) * (0.4 + depth * 0.6),
-                sprite: Math.floor(Math.random() * dotSprites.length),
+                sprite: Math.random() < 0.055
+                    ? WARM_INDEX
+                    : Math.floor(Math.random() * WARM_INDEX),
             });
         }
 
