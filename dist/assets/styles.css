@@ -1,27 +1,49 @@
 :root {
-    --background-color: #0c0d12;
+    color-scheme: dark;
 
-    --blurple: #5865f2;
-    --blurple-light: #8a94f7;
-    --blurple-soft: #6f7bf5;
-    --blurple-dark: #4752c4;
-    --blurple-hover: #4752c4;
-    --blurple-active: #3c45a5;
+    /* Official Discord Mana dark theme tokens (from components-lab) */
+    --blurple-50: hsl(234.935 85.556% 64.706%);
+    --blurple-60: hsl(232.941 46.667% 50%);
+    --blurple-65: hsl(232 47.511% 43.333%);
 
-    --surface-color: rgba(57, 58, 65, 0.82);
-    --border-subtle: rgba(255, 255, 255, 0.1);
-    --text-default: #f2f3f5;
-    --text-muted: #b5bac1;
-    --focus-ring: #6aa8f4;
+    --background-base-lowest: hsl(230 6.383% 18.431%);
+    --background-surface-high: hsl(232.5 6.557% 23.922%);
 
-    --button-secondary: rgba(255, 255, 255, 0.12);
-    --button-secondary-hover: rgba(255, 255, 255, 0.16);
-    --button-secondary-active: rgba(255, 255, 255, 0.2);
+    --border-subtle: hsl(240 4% 60.784% / 0.1216);
+    --border-focus: #6aa8f4;
 
-    --font-family: 'Noto Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --text-strong: #ffffff;
+    --text-default: hsl(240 4.348% 95.49%);
+    --text-muted: hsl(231.429 4.348% 68.431%);
 
-    --radius-card: 16px;
-    --radius-pill: 9999px;
+    --control-primary-background-default: var(--blurple-50);
+    --control-primary-background-hover: var(--blurple-60);
+    --control-primary-background-active: var(--blurple-65);
+    --control-primary-border: hsl(0 0% 100% / 0.0784);
+    --control-primary-text: #ffffff;
+
+    --control-secondary-background-default: hsl(240 4% 60.784% / 0.1216);
+    --control-secondary-background-hover: hsl(240 4% 60.784% / 0.1608);
+    --control-secondary-background-active: hsl(240 4% 60.784% / 0.2);
+    --control-secondary-border: hsl(240 4% 60.784% / 0.0392);
+    --control-secondary-text: #ffffff;
+
+    --control-icon-only-background-hover: hsl(240 4% 60.784% / 0.1608);
+    --control-icon-only-background-active: hsl(240 4% 60.784% / 0.2);
+
+    --shadow-high: 0 12px 24px 0 hsl(0 0% 0% / 0.24);
+
+    --font-primary: 'gg sans', 'Noto Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-round: 9999px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
@@ -32,12 +54,12 @@ body {
     align-items: center;
     justify-content: center;
     padding: 30px 20px;
-    box-sizing: border-box;
     color: var(--text-default);
-    font-family: var(--font-family);
-    background-color: var(--background-color);
+    font-family: var(--font-primary);
+    background-color: #050611;
     text-align: center;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 .sr-only {
@@ -53,8 +75,9 @@ body {
 }
 
 /*
-    STARFIELD BACKGROUND
-    Deep indigo nebula gradients with a canvas star layer on top.
+    ABSTRACT BLURPLE COSMOS BACKGROUND
+    Pure CSS volumetric nebula layers (zero CPU noise / zero GPU blur filter)
+    with a lightweight 30fps starfield canvas on top.
 */
 
 .starfield {
@@ -63,57 +86,41 @@ body {
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background-color: #0b0d24;
+    background-color: #050611;
     background-image:
-        radial-gradient(ellipse 75% 65% at 8% -10%, rgba(88, 101, 242, 0.62) 0%, rgba(88, 101, 242, 0) 100%),
-        radial-gradient(ellipse 85% 75% at 96% 108%, rgba(71, 82, 196, 0.7) 0%, rgba(71, 82, 196, 0) 100%),
-        radial-gradient(ellipse 60% 50% at 74% 2%, rgba(138, 148, 247, 0.22) 0%, rgba(138, 148, 247, 0) 100%),
-        radial-gradient(ellipse 65% 55% at 24% 92%, rgba(71, 82, 196, 0.48) 0%, rgba(71, 82, 196, 0) 100%),
-        linear-gradient(160deg, #0b0d24 0%, #0c0e2b 45%, #141a44 100%);
+        /* Deep blurple core glow upper-left */
+        radial-gradient(ellipse 68% 58% at 12% 8%, rgba(88, 101, 242, 0.44) 0%, rgba(88, 101, 242, 0.14) 42%, transparent 74%),
+        /* Cosmic violet nebula cloud lower-right */
+        radial-gradient(ellipse 72% 62% at 90% 92%, rgba(108, 72, 232, 0.42) 0%, rgba(71, 82, 196, 0.16) 44%, transparent 76%),
+        /* Subtle magenta-violet nebula accent */
+        radial-gradient(ellipse 46% 38% at 78% 18%, rgba(154, 92, 246, 0.16) 0%, transparent 70%),
+        /* Cool periwinkle dust pocket lower-left */
+        radial-gradient(ellipse 52% 44% at 22% 84%, rgba(118, 140, 255, 0.2) 0%, transparent 72%),
+        /* Deep space base gradient */
+        linear-gradient(145deg, #04050e 0%, #07091b 46%, #0c102e 100%);
 }
 
-.starfield::after {
-    content: "";
+/* Soft diagonal galactic dust band */
+.cosmosBand {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse 95% 95% at 50% 45%, transparent 50%, rgba(4, 3, 12, 0.45) 100%);
-}
-
-.nebulaCanvas {
-    position: absolute;
-    inset: 0;
+    inset: -25%;
     z-index: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    mix-blend-mode: screen;
-    opacity: 0.85;
-    filter: blur(22px);
-    transform-origin: 50% 50%;
-    will-change: transform;
-    animation: nebulaBreathe 52s ease-in-out infinite alternate;
+    pointer-events: none;
+    transform: rotate(-28deg);
+    background-image:
+        radial-gradient(ellipse 72% 22% at 50% 50%, rgba(88, 101, 242, 0.22) 0%, rgba(112, 96, 245, 0.09) 48%, transparent 78%),
+        radial-gradient(ellipse 52% 11% at 46% 48%, rgba(168, 180, 255, 0.12) 0%, transparent 72%),
+        radial-gradient(ellipse 40% 14% at 62% 54%, rgba(156, 98, 250, 0.11) 0%, transparent 72%);
 }
 
-@keyframes nebulaBreathe {
-    from {
-        transform: scale(1) translate3d(0, 0, 0);
-    }
-    to {
-        transform: scale(1.035) translate3d(-0.6%, 0.4%, 0);
-    }
-}
-
-.starfield::before {
+/* Edge vignette to frame the Mana card */
+.starfield::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
+    background: radial-gradient(ellipse 88% 88% at 50% 48%, transparent 42%, rgba(3, 4, 12, 0.58) 100%);
 }
 
 .starfieldCanvas {
@@ -126,13 +133,13 @@ body {
 }
 
 /*
-    LANDING CARD
+    DISCORD MANA MODAL CARD
 */
 
 @keyframes cardEnter {
     from {
         opacity: 0;
-        transform: translateY(10px) scale(0.97);
+        transform: translateY(8px) scale(0.98);
     }
     to {
         opacity: 1;
@@ -148,34 +155,32 @@ body {
     align-items: center;
     width: 100%;
     max-width: 480px;
-    padding: 40px 36px 32px;
-    box-sizing: border-box;
-    background-color: var(--surface-color);
+    padding: 36px 32px 28px;
+    background-color: var(--background-surface-high);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-md);
     box-shadow:
-        0 12px 24px rgba(0, 0, 0, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    animation: cardEnter 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        var(--shadow-high),
+        0 0 0 1px rgba(0, 0, 0, 0.16);
+    animation: cardEnter 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .landingCardLogo {
     display: flex;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .landingCardLogo img {
-    width: 104px;
-    height: 104px;
+    width: 96px;
+    height: 96px;
 }
 
 .landingCardTitle {
-    margin: 0 0 12px;
-    font-size: clamp(1.4rem, 4.5vw, 1.65rem);
+    margin: 0 0 10px;
+    color: var(--text-strong);
+    font-size: clamp(1.375rem, 4.5vw, 1.5rem);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: -0.01em;
     text-wrap: balance;
 }
@@ -183,8 +188,9 @@ body {
 .landingCardText {
     margin: 0;
     color: var(--text-muted);
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: pretty;
 }
 
 .landingCardDivider {
@@ -206,48 +212,65 @@ body {
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 44px;
-    border-radius: var(--radius-pill);
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
     text-decoration: none;
+    cursor: pointer;
     transition:
-        background-color 50ms ease-in;
+        background-color 50ms ease-in,
+        border-color 50ms ease-in,
+        color 50ms ease-in;
 }
 
-.landingButton:hover {
-    transition:
-        background-color 150ms ease-out;
+@media (hover: hover) {
+    .landingButton:hover {
+        transition:
+            background-color 150ms ease-out,
+            border-color 150ms ease-out,
+            color 150ms ease-out;
+    }
 }
 
 .landingButton:focus-visible {
-    outline: 3px solid var(--focus-ring);
+    outline: 3px solid var(--border-focus);
     outline-offset: 2px;
 }
 
 .landingButtonPrimary {
-    background-color: var(--blurple);
+    color: var(--control-primary-text);
+    background-color: var(--control-primary-background-default);
+    border-color: var(--control-primary-border);
 }
 
-.landingButtonPrimary:hover {
-    background-color: var(--blurple-hover);
+@media (hover: hover) {
+    .landingButtonPrimary:hover {
+        background-color: var(--control-primary-background-hover);
+    }
 }
 
 .landingButtonPrimary:active {
-    background-color: var(--blurple-active);
+    background-color: var(--control-primary-background-active);
 }
 
 .landingButtonSecondary {
-    background-color: var(--button-secondary);
+    color: var(--control-secondary-text);
+    background-color: var(--control-secondary-background-default);
+    border-color: var(--control-secondary-border);
 }
 
-.landingButtonSecondary:hover {
-    background-color: var(--button-secondary-hover);
+@media (hover: hover) {
+    .landingButtonSecondary:hover {
+        background-color: var(--control-secondary-background-hover);
+    }
 }
 
 .landingButtonSecondary:active {
-    background-color: var(--button-secondary-active);
+    background-color: var(--control-secondary-background-active);
 }
 
 .landingCardSocials {
@@ -264,23 +287,30 @@ body {
     justify-content: center;
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
     color: var(--text-muted);
     transition:
         background-color 50ms ease-in,
         color 50ms ease-in;
 }
 
-.landingSocialLink:hover {
-    background-color: var(--button-secondary);
-    color: var(--text-default);
-    transition:
-        background-color 150ms ease-out,
-        color 150ms ease-out;
+@media (hover: hover) {
+    .landingSocialLink:hover {
+        background-color: var(--control-icon-only-background-hover);
+        color: var(--text-strong);
+        transition:
+            background-color 150ms ease-out,
+            color 150ms ease-out;
+    }
+}
+
+.landingSocialLink:active {
+    background-color: var(--control-icon-only-background-active);
+    color: var(--text-strong);
 }
 
 .landingSocialLink:focus-visible {
-    outline: 3px solid var(--focus-ring);
+    outline: 3px solid var(--border-focus);
     outline-offset: 2px;
 }
 
@@ -296,21 +326,17 @@ body {
     }
 
     .landingCard {
-        padding: 30px 22px 26px;
+        padding: 28px 22px 24px;
     }
 
     .landingCardLogo img {
-        width: 88px;
-        height: 88px;
+        width: 84px;
+        height: 84px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .landingCard {
-        animation: none;
-    }
-
-    .nebulaCanvas {
         animation: none;
     }
 }

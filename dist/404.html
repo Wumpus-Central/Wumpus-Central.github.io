@@ -11,11 +11,14 @@
         <meta content="#5865F2" data-react-helmet="true" name="theme-color">
         <link rel="icon" type="image/x-icon" href="/assets/images/icon_circle.png">
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link href="/assets/styles.css" rel="stylesheet">
     </head>
     <body>
         <div class="starfield" aria-hidden="true">
-            <canvas class="nebulaCanvas"></canvas>
+            <div class="cosmosBand"></div>
             <canvas class="starfieldCanvas"></canvas>
         </div>
         <main class="landingCard">
@@ -30,7 +33,6 @@
                 <a class="landingButton landingButtonSecondary" href="/">Back to home</a>
             </div>
         </main>
-        <script src="/assets/nebula.js" defer></script>
         <script src="/assets/starfield.js" defer></script>
     </body>
 </html>

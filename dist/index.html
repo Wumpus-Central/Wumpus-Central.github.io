@@ -6,14 +6,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-        <link rel="canonical" href="https://wumpus-central.github.io/">
+        <link rel="canonical" href="https://wumpus.tools/">
 
         <meta property="og:type" content="website"/>
         <meta property="og:site_name" content="Wumpus Central"/>
         <meta property="og:title" content="Wumpus Central"/>
         <meta property="og:description" content="A new Wumpus Central site is coming soon at wumpus.tools."/>
-        <meta property="og:url" content="https://wumpus-central.github.io/"/>
-        <meta property="og:image" content="https://wumpus-central.github.io/assets/images/og-banner.png"/>
+        <meta property="og:url" content="https://wumpus.tools/"/>
+        <meta property="og:image" content="https://wumpus.tools/assets/images/og-banner.png"/>
         <meta property="og:image:width" content="1200"/>
         <meta property="og:image:height" content="630"/>
         <meta property="og:image:alt" content="Wumpus Central logo on a blurple aurora background"/>
@@ -22,7 +22,7 @@
         <meta name="twitter:site" content="@WumpusCentral"/>
         <meta name="twitter:title" content="Wumpus Central"/>
         <meta name="twitter:description" content="A new Wumpus Central site is coming soon at wumpus.tools."/>
-        <meta name="twitter:image" content="https://wumpus-central.github.io/assets/images/og-banner.png"/>
+        <meta name="twitter:image" content="https://wumpus.tools/assets/images/og-banner.png"/>
         <meta name="twitter:image:alt" content="Wumpus Central logo on a blurple aurora background"/>
 
         <meta name="description" content="A new Wumpus Central site is coming soon at wumpus.tools."/>
@@ -31,6 +31,9 @@
         <meta content="#5865F2" data-react-helmet="true" name="theme-color">
         <link rel="icon" type="image/x-icon" href="./assets/images/icon_circle.png">
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link href="./assets/styles.css" rel="stylesheet">
 
         <script type="application/ld+json">
@@ -38,8 +41,8 @@
                 "@context": "https://schema.org",
                 "@type": "Organization",
                 "name": "Wumpus Central",
-                "url": "https://wumpus-central.github.io/",
-                "logo": "https://wumpus-central.github.io/assets/images/icon_circle.png",
+                "url": "https://wumpus.tools/",
+                "logo": "https://wumpus.tools/assets/images/icon_circle.png",
                 "sameAs": [
                     "https://x.com/WumpusCentral",
                     "https://github.com/Wumpus-Central/",
@@ -73,7 +76,7 @@
                             "items": [
                                 {
                                     "media": {
-                                        "url": "https://wumpus-central.github.io/assets/images/og-banner.png"
+                                        "url": "https://wumpus.tools/assets/images/og-banner.png"
                                     },
                                     "description": "Wumpus Central banner"
                                 }
@@ -116,7 +119,7 @@
     </head>
     <body>
         <div class="starfield" aria-hidden="true">
-            <canvas class="nebulaCanvas"></canvas>
+            <div class="cosmosBand"></div>
             <canvas class="starfieldCanvas"></canvas>
         </div>
         <main class="landingCard">
@@ -124,11 +127,11 @@
                 <img src="./assets/images/icon_no_bg.png" alt="Wumpus Central Logo">
             </div>
             <h1 class="landingCardTitle">A new site is coming soon</h1>
-            <p class="landingCardText">Previous website is down. Wumpus Central will build new website from scratch here in future!</p>
+            <p class="landingCardText">The previous website is down. Wumpus Central is building a new site from scratch right here.</p>
             <div class="landingCardDivider"></div>
             <div class="landingCardActions">
                 <a class="landingButton landingButtonPrimary" href="https://discord.wumpus.tools/">Join our Discord</a>
-                <a class="landingButton landingButtonSecondary" href="https://rollouts.wumpus.tools/">Check Discord rollouts!</a>
+                <a class="landingButton landingButtonSecondary" href="https://rollouts.wumpus.tools/">Check Discord rollouts</a>
             </div>
             <div class="landingCardSocials">
                 <a class="landingSocialLink" href="https://x.com/WumpusCentral" title="X (Twitter)">
@@ -141,7 +144,6 @@
                 </a>
             </div>
         </main>
-        <script src="./assets/nebula.js" defer></script>
         <script src="./assets/starfield.js" defer></script>
     </body>
 </html>
